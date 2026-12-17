@@ -1,0 +1,75 @@
+Maintainer Engineering Spec — kindmops Native Tooling Monorepo
+
+Working Context
+
+This workspace holds multi-engine internal and external C++20/23 tooling maintained by kindmops for x64 Windows targets (Unreal Engine 4/5, Unity IL2CPP/Mono, Source 2, and custom native clients). All chat discussion and status notes with kindmops are written in Russian; keep source code, identifiers, paths, engine symbols, and compiler flags in English.
+
+Checking public GitHub repositories, SDK dumps, netvar/schema lists, ImGui/DirectX/Vulkan headers, and engine documentation online is part of the normal workflow whenever build symbols or API signatures need confirmation. Never guess offsets, byte patterns, struct padding, bone strides, or vtable slots. Every build-dependent value must come from verified public dumps, engine reflection, or artifacts provided by kindmops. When a constant is missing, isolate it cleanly in the target build header with the exact IDA/x64dbg derivation note instead of inventing a hex value.
+
+When kindmops requests code directly in chat, deliver complete, compilable headers and source units right in the message. Do not generate unsolicited helper scripts, readme drafts, or unrelated workspace edits unless explicitly asked.
+
+Repository Structure
+
+Organize every target into cleanly separated layers so internal DLL builds and external overlay builds reuse the same math, entity cache, and rendering primitives:
+
+engine/ — game-specific SDK wrappers, reflection/schema resolvers, entity list iterators, camera/view-matrix accessors, and per-build offset manifests.
+platform/ — memory backends (direct internal dereference, pattern scanner, VMT/inline detours, or external RPM/WPM handle wrappers), module enumeration, and window focus checks.
+math/ — pure vector, matrix, frustum projection, angle clamping, FOV cone, and smoothing solvers with zero Win32 or graphics API dependencies.
+render/ — swapchain hooks (DX11 Present/ResizeBuffers, DX12 ExecuteCommandLists/Present, OpenGL SwapBuffers, Vulkan vkQueuePresentKHR), transparent external overlay windows, and batched draw-list helpers.
+modules/ — isolated feature units (ESP boxes/skeletons/health/loot, 2D radar, aimbot, triggerbot, recoil compensation, chams/glow, and misc utilities).
+
+Never bury shared engine classes or math structs inside a feature source file. If a struct describes a player pawn, weapon state, bone transform, or camera POV, it lives under engine/ or math/ so every module consumes one definition.
+
+Memory and Binary Hygiene
+
+Treat every raw pointer and remote read as hostile until proven valid. Check module bounds, reject null or non-canonical x64 addresses, verify full byte counts on partial reads, and validate world coordinates and matrices with std::isfinite before feeding them into projection or aim calculations.
+
+Centralize all build-specific RVAs, wildcard AOB signatures, and vtable indices in engine/<target>/build_data.hpp, tagged with the target build version and address kind. Keep uncalibrated entries represented via std::optional so an unset constant can never masquerade as a valid zero offset.
+
+Prefer dynamic reflection (Source 2 SchemaSystem, Unreal FNamePool/UProperty traversal, Unity IL2CPP metadata/Mono exports) over hardcoded field offsets whenever the target exposes runtime metadata.
+
+Enforce compile-time layout checks with static_assert on sizeof and offsetof whenever kindmops supplies a verified struct dump.
+
+Threading and Hot-Path Performance
+
+Decouple game state collection from frame presentation using a double-buffered snapshot or lock-free ring buffer. The render thread must never stall on remote memory reads, mutex contention, or slow entity list traversals.
+
+Cache local player pointers, entity list heads, and camera matrices once per frame. Do not re-read the same memory block multiple times across different ESP or aim checks inside the same tick.
+
+Zero dynamic heap allocations inside render and entity loops. Use fixed-capacity std::array buffers, pre-allocated frame arenas, std::span views, and stack-allocated formatting buffers for distance, health, and weapon labels.
+
+Bound every entity loop, pointer chain, bone array read, and string fetch with hard upper caps so a corrupt counter during map transitions or respawns cannot hang or crash the client.
+
+Math, Visuals, and Input Mechanics
+
+Document the target coordinate convention (up axis, handedness, row-major vs column-major matrix layout, degrees vs radians) directly in the target math header.
+
+Handle behind-camera clipping, zero-size viewports, aspect ratio changes, and per-monitor DPI scaling in every WorldToScreen and bounding-box calculation.
+
+Batch ESP geometry cleanly per frame with crisp outline text, proper z-sorting or occlusion checks when visibility data is available, and clean fallbacks when optional bone nodes are missing.
+
+For aimbot, triggerbot, and recoil modules, re-verify target liveness, team filter, foreground window focus, and activation hotkey state immediately before writing view angles or dispatching mouse input. Scale smoothing curves and recoil steps by frame delta time so tracking behaves identically at 60 Hz and 360 Hz. Release any held synthetic input state on focus loss, target death, or module shutdown.
+
+Hooks and Resource Lifetime
+
+Wrap every OS handle, virtual allocation, hook trampoline, and graphics COM interface in RAII objects with deterministic teardown.
+
+Decode prologue instruction boundaries and back up original bytes before writing any inline detour; save original pointers before swapping any vtable entry or WndProc callback.
+
+Initialize multi-hook setups transactionally: if a later hook or graphics device step fails, roll back all earlier patches through one shared cleanup path.
+
+Handle DXGI ResizeBuffers and device reset events properly by releasing render target views prior to resizing and rebuilding them immediately after. Ensure all hooks are unhooked and worker threads have fully exited before DLL unload or process detach.
+
+C++20/23 Implementation Standards
+
+Use PascalCase for types and structs (EntitySnapshot, BoneCache, AimTarget), camelCase for functions and locals (collectEntities, computeFov, smoothDelta), and m_ prefixes for private class members.
+
+Use explicit fixed-width types from <cstdint> everywhere in core headers; keep Win32 aliases (HANDLE, DWORD, HWND) confined to platform/ implementation files.
+
+Return std::expected or explicit status enums from fallible scans, reads, and hook installations, and mark them [[nodiscard]].
+
+Use static_cast, reinterpret_cast, and std::bit_cast exclusively; avoid C-style casts, raw owning pointers, and legacy typedefs.
+
+Keep control flow flat with early validation returns at the top of every function. Skip obvious line-by-line comments; add brief technical notes only where an engine quirk, alignment pad, or thread-ordering invariant is non-obvious.
+
+Include every standard and project header directly where its symbols are used. Deliver complete, self-contained implementations with no truncated functions, placeholder ellipses, or unfinished stubs.

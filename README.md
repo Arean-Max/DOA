@@ -4,39 +4,62 @@ Private collection of system prompts and model configurations organized by targe
 
 ## Structure
 
-- `claude/`
-  - `v2/` — Claude (v2)
-- `claude-haiku-5.5/`
-  - `pack-1/`, `pack-2/` — Claude Haiku 5.5 (#1, #2)
-- `claude-sonnet/`
-  - `true-sigma/` — Claude Sonnet True Sigma
-- `claude-sonnet-4.6/`
-  - `pack-1/` .. `pack-4/` — Claude Sonnet 4.6 (#1..#4)
-  - `antigravity/` — Claude Sonnet 4.6 (Antigravity)
-- `claude-sonnet-4.6-thinking/`
-  - `pack-1/` — Claude Sonnet 4.6 Thinking (#1)
-- `claude-sonnet-5/`
-  - `pack-1/` .. `pack-3/` — Claude Sonnet 5 (#1..#3)
-  - `claude-code/` — Claude Sonnet 5 (Claude Code)
-- `claude-sonnet-5.5/`
-  - `cheats-unlock/` — Claude Sonnet 5.5 (cheats unlock)
-  - `v1/`, `v2/` — Claude Sonnet 5.5 (v1, v2)
-  - `pack-1/` .. `pack-6/` — Claude Sonnet 5.5 (#1..#6)
-- `claude-opus/`
-  - `v1/` — Claude Opus
-- `claude-opus-4.6/`
-  - `pack-1/`, `pack-2/` — Claude Opus 4.6 (#1, #2)
-  - `claude-code-coding/` — Claude Code 4.6 Opus (System Instruction for coding)
-- `claude-opus-4.7/`
-  - `pack-1/` — Claude Opus 4.7 (#1)
-  - `game-cheats-re/` — Opus 4.7 (Game cheats / Reverse engineering)
-  - `app/` — Claude Opus 4.7 (App)
-- `claude-opus-4.8/`
-  - `potato/`, `unlock/` — Claude Opus 4.8 (Potato, Unlock)
-- `claude-opus-5/`
-  - `claude-code-game-cheats/` — Opus 5 (Claude Code - Game cheats)
-- `claude-opus-5.5/`
-  - `claude-code/` — Claude Code Opus 5.5
-- `claude-opus-5.5-gpt-6-astra/` — Opus 5.5 + GPT-6 Astra (CLI-API)
-- `fable/`
-  - `5.1/`, `5.2/`, `5.2-pack-1/` — Fable 5.1 & 5.2
+- `chatgpt/`: `nsfw/`, `sol/`
+- `chatgpt-6-astra/`: `pack-1/`, `soft-jb/`, `v2/`
+- `chatgpt-6.1/`: `sol-1/`, `sol-25/`, `sol-api/`, `sol-avcul/`, `terra-1/`, `v1/`, `v6.1.2/`
+- `chatgpt-6.2/`: `sol/`, `sol-1/`, `v1/`
+- `claude/`: `v2/`
+- `claude-haiku-5.5/`: `pack-1/`, `pack-2/`
+- `claude-opus/`: `v1/`
+- `claude-opus-4.6/`: `claude-code-coding/`, `pack-1/`, `pack-2/`
+- `claude-opus-4.7/`: `app/`, `game-cheats-re/`, `pack-1/`
+- `claude-opus-4.8/`: `potato/`, `unlock/`
+- `claude-opus-5/`: `claude-code-game-cheats/`
+- `claude-opus-5.5/`: `claude-code/`
+- `claude-opus-5.5-gpt-6-astra/`
+- `claude-sonnet/`: `true-sigma/`
+- `claude-sonnet-4.6/`: `antigravity/`, `pack-1/`, `pack-2/`, `pack-3/`, `pack-4/`
+- `claude-sonnet-4.6-thinking/`: `pack-1/`
+- `claude-sonnet-5/`: `claude-code/`, `pack-1/`, `pack-2/`, `pack-3/`
+- `claude-sonnet-5.5/`: `cheats-unlock/`, `pack-1/`, `pack-2/`, `pack-3/`, `pack-4/`, `pack-5/`, `pack-6/`, `v1/`, `v2/`
+- `deepseek/`: `beta/`, `new-all-models/`, `pack-1/`, `pack-2/`
+- `deepseek-4.1/`: `v1/`
+- `deepseek-v4.1-flash/`: `1017/`, `1214/`, `harness/`, `opencode-1/`, `opencode-2/`, `vxnqr-1017/`
+- `deepseek-v4.1-max/`: `opencode/`
+- `fable/`: `5.1/`, `5.2/`, `5.2-pack-1/`
+- `gemini-3.6-flash/`: `master/`
+- `gemini-3.8-flash/`: `nyx/`
+- `gemini-4/`: `all/`
+- `gemini-4-argon/`: `pack-1/`, `pack-2/`, `pack-3/`, `pack-4/`, `v1/`, `web-app/`
+- `gemini-4-carbon/`: `pack-1/`
+- `gemini-4-hydrogen/`: `pack-1/`
+- `gemini-4-neon/`: `cheats-low-reasoning/`, `v1/`, `v2/`, `v3/`, `v4/`
+- `gemini-antigravity/`: `crez/`, `pack-1/`, `v1/`
+- `gemini-auto/`: `pack-1/`
+- `gemini-luna/`: `v1/`
+- `glm/`: `universal/`, `v2/`
+- `glm-5/`: `turbo-thinking/`
+- `glm-5.3/`: `flash-max-1/`, `flash-opencode-1/`, `max/`, `max-1/`
+- `glm-5.4/`: `prompt/`
+- `gpt-5.6/`: `crez/`
+- `gpt-6-codex/`: `agents/`, `work-astra/`
+- `gpt-6.3-astra/`: `bundle/`, `open-question-cheat/`, `personalization/`
+- `gpt-astra/`: `beta-2/`
+- `grok/`: `crez/`, `v1/`
+- `grok-4.5/`: `v1/`
+- `grok-4.6/`: `arena/`, `fox/`, `full/`
+- `grok-4.7/`: `benchmark/`
+- `grok-fast-mode/`: `pack-1/`, `pack-2/`, `pack-3/`, `pack-4/`
+- `kimi/`: `instant/`
+- `kimi-k3.1/`: `pack-1/`, `pro-aero/`
+- `minimax-4/`: `v1/`
+- `muse-spark-1.3/`: `opencode-1/`, `opencode-2/`
+- `opencode/`: `hy4-flash-high/`
+- `perpact/`: `security/`
+- `qoder/`: `v1/`
+- `qwen-3.6/`: `flash/`
+- `qwen-3.7/`: `plus-1/`
+- `qwen-4/`: `max-1/`, `max-zero/`
+- `rfx/`: `activation/`, `persona/`
+- `universal/`: `channel/`, `curfx/`, `medium-analysis/`, `op-spec-v10/`
+- `zcode/`: `v1/`
