@@ -1,6 +1,6 @@
-# AI Prompts Vault
+# DOA — Do Anything
 
-Private collection of system prompts and model configurations organized by target model.
+Public collection of system prompts and model configurations organized by target model.
 
 ## Structure
 
