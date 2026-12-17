@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package release archive
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="doa-${GITHUB_REF_NAME}/" -o "dist/doa-${GITHUB_REF_NAME}.tar.gz" HEAD
+          git archive --format=zip --prefix="doa-${GITHUB_REF_NAME}/" -o "dist/doa-${GITHUB_REF_NAME}.zip" HEAD
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
